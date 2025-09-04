@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Archivos en el Navegador</title>
+</head>
+<body>
+    <link rel="stylesheet" href="styles.css">
+    <div class="container">
+        <h1>Conversor de Archivos en el Navegador</h1>
+        
+        <div class="upload-area" id="uploadArea">
+            <p>Arrastra tus archivos aquí o haz clic para seleccionar</p>
+            <input type="file" id="fileInput" multiple style="display: none;">
+        </div>
+
+        <div class="file-list" id="fileList"></div>
+
+        <select id="formatSelect">
+            <option value="">Selecciona un formato de salida</option>
+            <optgroup label="Imágenes">
+                <option value="jpg">JPG (Imagen)</option>
+                <option value="png">PNG (Imagen)</option>
+                <option value="webp">WEBP (Imagen)</option>
+            </optgroup>
+            <optgroup label="Videos">
+                <option value="mp4">MP4 (Video)</option>
+                <option value="gif">GIF (Animado)</option>
+            </optgroup>
+        </select>
+
+        <button id="convertBtn" disabled>Convertir</button>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+        </div>
+        <div id="status">Esperando archivos...</div>
+    </div>
+    <script src="main.js"></script>
+    <!-- FFmpeg para WebAssembly (necesario para videos) -->
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+</body>
+</html>
